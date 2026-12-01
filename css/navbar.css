@@ -3,8 +3,8 @@
     top: 2rem;
     left: 50%;
     transform: translateX(-50%);
-    width: 85%;
-    padding: 1rem 1.25rem;
+    width: 85vw;
+    padding: 1rem 2.4rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -21,8 +21,20 @@
     height: 100%;
 
     box-sizing: border-box;
-    /* box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37); */
     z-index: -1;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+    backdrop-filter: blur(var(--blur-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount));
+    border-radius: calc(var(--border-radius) + 70px);
+    corner-shape: squircle;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    will-change: opacity;
+}
+
+.header.is-scrolled::before {
+    opacity: 1;
 }
 
 .logo {
@@ -50,9 +62,10 @@
     width: 2.4rem;
     height: 2.4rem;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    border: 3px solid rgba(255, 255, 255, 0.18);
     object-fit: cover;
     display: block;
+    z-index: 1;
 }
 
 .logo-text {
@@ -135,38 +148,11 @@
     }
 }
 
-@media only screen and (min-width: 911px) {
-  .portfolio-page .header::before, .about-page .header::before {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
-    backdrop-filter: blur(var(--blur-amount));
-    -webkit-backdrop-filter: blur(var(--blur-amount));
-    border-radius: calc(var(--border-radius) + 70px);
-    corner-shape: squircle;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    opacity: 0;
-    transition: opacity 0.25s ease;
-    will-change: opacity;
-  }
-
-  .portfolio-page .header.is-overlapping::before, .about-page .header.is-overlapping::before {
-    opacity: 1;
-  }
-}
-
 @media only screen and (max-width: 910px) {
     .header {
-        width: 95%;
+        width: 92vw;
         top: 2rem;
         padding: 2rem 2rem;
-    }
-
-    .header::before {
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
-        backdrop-filter: blur(var(--blur-amount));
-        -webkit-backdrop-filter: blur(var(--blur-amount));
-        border-radius: calc(var(--border-radius) + 70px);
-        corner-shape: squircle;
-        border: 1px solid rgba(255, 255, 255, 0.18);
     }
 
     /* mirror the menu icon: place logo at the left edge in mobile layout */

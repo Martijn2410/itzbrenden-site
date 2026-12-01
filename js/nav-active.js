@@ -1,4 +1,15 @@
 const navbar = document.querySelector(".navbar");
+const header = document.querySelector(".header");
+
+if (header) {
+  const updateHeaderBackground = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 0);
+  };
+
+  updateHeaderBackground();
+  window.addEventListener("scroll", updateHeaderBackground, { passive: true });
+  window.addEventListener("pageshow", updateHeaderBackground);
+}
 
 if (navbar) {
   const currentPath = window.location.pathname.split("/").pop();

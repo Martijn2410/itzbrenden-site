@@ -12,9 +12,10 @@
   <link href='https://cdn.boxicons.com/3.0.7/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
   <link rel="icon" href="./assets/LauraReborn7_PFP.webp" type="image/x-icon">
   <script type="text/javascript" src="js/nav-active.js" defer></script>
+  <script type="text/javascript" src="js/home-carousel.js" defer></script>
 </head>
 
-<body>
+<body class="home-page">
   <div id="background"></div>
   <video id="background-video" autoplay muted loop playsinline>
     <source src="assets/backgrounds/background.webm" type="video/webm">
@@ -33,7 +34,7 @@
     </label>
 
     <nav class="navbar">
-      <a href="index.html" class = "" style="--i:1;">Home</a>
+      <a href="index.html" class="" style="--i:1;">Home</a>
       <a href="about.html" style="--i:2;">About me</a>
       <a href="blog.html" style="--i:3;">Blog</a>
       <a href="portfolio.html" style="--i:4;">Art Portfolio</a>
@@ -41,44 +42,109 @@
     </nav>
   </header>
 
-  <main class="container-row">
-    <a href="about.html" class="container-home glass">
-      <img src="assets/about-me.png" alt="About me" class="container-image">
-      <div class="container-caption"><span>About me</span></div>
+  <div class="home-stage">
+    <section class="home-hero" aria-label="Featured artwork">
+      <div class="home-carousel" role="region" aria-roledescription="carousel" aria-label="Art portfolio highlights">
+        <div class="home-carousel-slides">
+          <img class="home-carousel-slide is-active" src="img/artPortfolio/[Ch5S4-0]Hope-Vs-Doom.webp"
+            alt="Hope vs Doom artwork" fetchpriority="high">
+          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S1]The-Night-Rose.webp"
+            alt="The Night Rose artwork" aria-hidden="true">
+          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S3]Evie's-Mission.webp"
+            alt="Evie's Mission artwork" aria-hidden="true">
+          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S4-1]Fox-Clan-Drip.webp"
+            alt="Fox Clan Drip artwork" aria-hidden="true">
+          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S5]Birthday-2025.webp" alt="Birthday 2025 artwork"
+            aria-hidden="true">
+        </div>
+        <div class="home-hero-shade"></div>
+        <div class="home-hero-content">
+          <!-- <p class="home-hero-eyebrow">WELCOME TO ITZBRENDEN.COM</p> -->
+          <h1>REPLACE THIS TEXT</h1>
+          <p class="home-hero-description">SAME GOES FOR THIS BIT OF TEXT</p>
+
+          <div class="home-hero-actions">
+            <a href="https://x.com/ItzBrenden_" target="_blank" rel="noopener noreferrer" class="squircle-button glass"
+              aria-label="Twitter">
+              <i class='bxl bx-twitter button-icon-placeholder' aria-hidden="true"></i>
+            </a>
+
+            <a href="https://bsky.app/profile/itzbrenden.art" target="_blank" rel="noopener noreferrer"
+              class="squircle-button glass" aria-label="Bluesky">
+              <i class='bxl bx-bluesky button-icon-placeholder' aria-hidden="true"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@ItzBrenden" target="_blank" rel="noopener noreferrer"
+              class="squircle-button glass" aria-label="YouTube">
+              <i class='bxl bx-youtube button-icon-placeholder' aria-hidden="true"></i>
+            </a>
+
+          </div>
+        </div>
+        <div class="home-carousel-controls" aria-label="Carousel controls">
+          <button class="home-carousel-arrow squircle-button glass" type="button" data-carousel-direction="-1"
+            aria-label="Previous artwork"><i class='bx bx-chevron-left' aria-hidden="true"></i></button>
+          <div class="home-carousel-dots">
+            <button class="home-carousel-dot is-active" type="button" data-carousel-slide="0"
+              aria-label="Show artwork 1" aria-pressed="true"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="1" aria-label="Show artwork 2"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="2" aria-label="Show artwork 3"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="3" aria-label="Show artwork 4"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="4" aria-label="Show artwork 5"
+              aria-pressed="false"></button>
+          </div>
+          <button class="home-carousel-arrow squircle-button glass" type="button" data-carousel-direction="1"
+            aria-label="Next artwork"><i class='bx bx-chevron-right' aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container-row">
+      <a href="about.html" class="container-home glass">
+        <img src="assets/about-me.png" alt="About me" class="container-image">
+        <div class="container-caption"><span>About me</span></div>
+      </a>
+
+      <a href="portfolio.html" class="container-home glass">
+        <img src="assets/OG5Remake16x9.webp" alt="Art Portfolio" class="container-image">
+        <div class="container-caption"><span>Art Portfolio</span></div>
+      </a>
+
+      <a href="blog.html" class="container-home glass">
+        <img src="assets/StoryBanners_AccidentZero.webp" alt="Blog" class="container-image">
+        <div class="container-caption"><span>Blog</span></div>
+      </a>
+    </main>
+    <main class="container-row">
+    <!-- <a href="" class="container-home glass">
+      <img src="img/StoryBanners_AccidentZero.webp" alt="" class="container-image">
+      <div class="container-caption"><span>Fate of Existence</span></div>
+    </a> -->
+
+    <a href="" class="container-home glass">
+      <img src="img/StoryBanners_Desire.webp" alt="" class="container-image">
+      <div class="container-caption"><span>Game Projects</span></div>
     </a>
 
-    <a href="portfolio.html" class="container-home glass">
-      <img src="assets/OG5Remake16x9.webp" alt="Art Portfolio" class="container-image">
-      <div class="container-caption"><span>Art Portfolio</span></div>
-    </a>
-
-    <a href="projects.html" class="container-home glass">
-      <img src="assets/StoryBanners_AccidentZero.webp" alt="Projects" class="container-image">
-      <div class="container-caption"><span>Projects</span></div>
+        <a href="https://oc-projects.itzbrenden.com/" target="_blank" rel="noopener noreferrer" class="container-home glass">
+      <img src="img/StoryBanners_Legends.webp" alt="" class="container-image">
+      <div class="container-caption"><span>OC Projects</span></div>
     </a>
   </main>
+  </div>
 
-<div class="circular-buttons-container">
-    <a href="https://x.com/ItzBrenden_" target="_blank" rel="noopener noreferrer" class="circular-button glass" aria-label="Twitter">
-      <i class='bxl bx-twitter button-icon-placeholder' aria-hidden="true"></i>
-    </a>
-    
-    <a href="https://bsky.app/profile/itzbrenden.art" target="_blank" rel="noopener noreferrer" class="circular-button glass" aria-label="Bluesky">
-      <i class='bxl bx-bluesky button-icon-placeholder' aria-hidden="true"></i>
-    </a>
-    
-    <a href="https://www.youtube.com/@ItzBrenden" target="_blank" rel="noopener noreferrer" class="circular-button glass" aria-label="YouTube">
-      <i class='bxl bx-youtube button-icon-placeholder' aria-hidden="true"></i>
-    </a>
-</div>
 
-  <script>
+
+  <!-- <script>
     const video = document.getElementById("background-video");
 
     video.addEventListener("canplay", () => {
       video.classList.add("loaded");
     });
-  </script>
+  </script> -->
 </body>
 
 </html>
