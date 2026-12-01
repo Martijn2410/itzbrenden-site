@@ -81,7 +81,7 @@
 
           </div>
         </div>
-        <div class="home-carousel-controls" aria-label="Carousel controls">
+        <div class="home-carousel-controls mobile-hide" aria-label="Carousel controls">
           <button class="home-carousel-arrow squircle-button glass" type="button" data-carousel-direction="-1"
             aria-label="Previous artwork"><i class='bx bx-chevron-left' aria-hidden="true"></i></button>
           <div class="home-carousel-dots">
@@ -135,7 +135,13 @@
     </a>
   </main>
   </div>
-
+  <script>
+    document.addEventListener("contextmenu", function (e) {
+      if (e.target.tagName === "IMG") {
+        e.preventDefault();
+      }
+    });
+  </script>
 
 
   <!-- <script>

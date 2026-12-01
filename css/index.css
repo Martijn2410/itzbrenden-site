@@ -25,7 +25,7 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #191925;
+    background-color: #0b1538;
 }
 
 .home-page {
@@ -104,7 +104,7 @@ body {
     position: absolute;
     z-index: 3;
     left: var(--home-page-gutter);
-    bottom: clamp(6rem, 14vh, 9rem);
+    bottom: clamp(1rem, 14vh, 1.5rem);
     width: min(48rem, calc(100% - var(--home-page-gutter) - var(--home-page-gutter)));
 }
 
@@ -133,6 +133,7 @@ body {
     flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1.7rem;
+    aligh-items: center;
 }
 
 .home-hero-button {
@@ -237,7 +238,7 @@ body {
 
 #background {
     /* background-image: url(../assets/backgrounds/background.webp); */
-    background-color: #0F0F0F;
+    background-color: #0b1538;
     height: 95vh;
     width: 100%;
     background-size: cover;
@@ -907,9 +908,11 @@ main .container.glass .icon-container img {
     }
 
     .home-hero-content {
-        bottom: 6rem;
+        bottom: 1rem;
         left: 1.25rem;
         width: calc(100% - 2.5rem);
+        align-items: center;
+        justify-content: center;
     }
 
     .home-carousel-controls {
@@ -971,5 +974,9 @@ main .container.glass .icon-container img {
 
     .button-icon-placeholder {
         font-size: 1.35rem;
+    }
+
+    .mobile-hide {
+        display: none;
     }
 }

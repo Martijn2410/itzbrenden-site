@@ -49,21 +49,10 @@
     </div>
   </main>
 
-  <div id="home-button-container" class="circular-buttons-container"></div>
-
   <script>
     const contentEl = document.getElementById('content');
     const params = new URLSearchParams(window.location.search);
     const slug = params.get('post');
-    const homeButtonContainer = document.getElementById('home-button-container');
-
-    if (!slug) {
-      homeButtonContainer.innerHTML = `
-        <a href="index.html" rel="noopener noreferrer" class="circular-button glass" aria-label="Back to Home">
-          <i class='bx bx-home button-icon-placeholder' aria-hidden="true"></i>
-        </a>
-      `;
-    }
 
     if (slug) {
       // 1. SINGLE POST VIEW: Render Markdown file
