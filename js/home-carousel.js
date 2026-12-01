@@ -7,6 +7,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const arrows = carousel.querySelectorAll(".home-carousel-arrow");
   if (slides.length < 2 || dots.length !== slides.length) return;
 
+  const mobileQuery = window.matchMedia("(max-width: 650px)");
+  slides.forEach((slide) => {
+    slide.dataset.desktopAlt = slide.alt;
+  });
+
+  const updateSlideAlts = () => {
+    slides.forEach((slide) => {
+      slide.alt = mobileQuery.matches ? slide.dataset.mobileAlt : slide.dataset.desktopAlt;
+    });
+  };
+  updateSlideAlts();
+  mobileQuery.addEventListener("change", updateSlideAlts);
+
   let activeIndex = 0;
   const showSlide = (index) => {
     activeIndex = (index + slides.length) % slides.length;

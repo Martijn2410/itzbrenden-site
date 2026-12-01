@@ -133,7 +133,6 @@ body {
     flex-wrap: wrap;
     gap: 1rem;
     margin-top: 1.7rem;
-    aligh-items: center;
 }
 
 .home-hero-button {
@@ -768,7 +767,7 @@ main .container.glass .icon-container img {
     }
 
     .home-hero-content {
-        bottom: 6rem;
+        bottom: 1.5rem;
         left: clamp(1.25rem, 5vw, 5rem);
     }
 
@@ -896,9 +895,15 @@ main .container.glass .icon-container img {
             linear-gradient(0deg, rgba(10, 8, 24, 0.88) 0%, rgba(10, 8, 24, 0.45) 55%, rgba(10, 8, 24, 0.12) 100%);
     }
 
+    .home-hero-content h1,.home-hero-description {
+            justify-content: center;
+            text-align: center;
+    }
+
     .home-hero-actions {
         gap: 0.55rem;
         margin-top: 1.25rem;
+            justify-content: center;
     }
 
     .home-hero-button {

@@ -46,16 +46,31 @@
     <section class="home-hero" aria-label="Featured artwork">
       <div class="home-carousel" role="region" aria-roledescription="carousel" aria-label="Art portfolio highlights">
         <div class="home-carousel-slides">
-          <img class="home-carousel-slide is-active" src="img/artPortfolio/[Ch5S4-0]Hope-Vs-Doom.webp"
-            alt="Hope vs Doom artwork" fetchpriority="high">
-          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S1]The-Night-Rose.webp"
-            alt="The Night Rose artwork" aria-hidden="true">
-          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S3]Evie's-Mission.webp"
-            alt="Evie's Mission artwork" aria-hidden="true">
-          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S4-1]Fox-Clan-Drip.webp"
-            alt="Fox Clan Drip artwork" aria-hidden="true">
-          <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S5]Birthday-2025.webp" alt="Birthday 2025 artwork"
-            aria-hidden="true">
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S4-1]Black-Cat-Hope.webp">
+            <img class="home-carousel-slide is-active" src="img/artPortfolio/[Ch5S4-0]Hope-Vs-Doom.webp"
+              alt="Hope vs Doom artwork" data-mobile-alt="Black Cat Hope artwork" fetchpriority="high">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S4-2]Gwenpool.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S1]The-Night-Rose.webp"
+              alt="The Night Rose artwork" data-mobile-alt="Gwenpool artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch6S2-1]Bunnysuit-Laura.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S3]Evie's-Mission.webp"
+              alt="Evie's Mission artwork" data-mobile-alt="Bunnysuit Laura artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch7S1]Snow-Miku.png">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S4-1]Fox-Clan-Drip.webp"
+              alt="Fox Clan Drip artwork" data-mobile-alt="Snow Miku artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S2-0]Cool-Guy-Ares.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S5]Birthday-2025.webp"
+              alt="Birthday 2025 artwork" data-mobile-alt="Cool Guy Ares artwork" aria-hidden="true">
+          </picture>
         </div>
         <div class="home-hero-shade"></div>
         <div class="home-hero-content">
