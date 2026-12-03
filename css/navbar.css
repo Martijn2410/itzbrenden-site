@@ -28,6 +28,7 @@
     border-radius: calc(var(--border-radius) + 70px);
     corner-shape: squircle;
     border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: var(--shadow-strength);
     opacity: 0;
     transition: opacity 0.25s ease;
     will-change: opacity;

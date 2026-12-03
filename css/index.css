@@ -4,7 +4,7 @@
 }
 
 :root {
-    --blur-amount: 50px;
+    --blur-amount: 25px;
     --border-radius: 35px;
     --shadow-strength: 0 20px 15px rgba(0, 0, 0, 0.25), 0 6px 15px rgba(0, 0, 0, 0.15);
     --primary-clr: #ffffff;
@@ -25,7 +25,21 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    background-color: #0b1538;
+    background-color: #00061b;
+}
+
+footer {
+  text-align: center;
+  padding: 3px;
+  background-color: #00061b;
+  color: white;
+  padding: 1rem;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #ffffff57;
 }
 
 .home-page {
@@ -36,7 +50,7 @@ body {
 }
 
 .home-stage {
-    --home-hero-height: clamp(520px, 87vh, 1280px);
+    --home-hero-height: clamp(520px, 90vh, 1280px);
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -376,7 +390,7 @@ main .container.glass .icon-container img {
 .container-home {
     width: 100%;
     padding: 0;
-    height: 61vh;
+    height: 50vh;
     margin: 0;
     display: flex;
     flex: 1 1 clamp(18rem, 30vw, 26rem);
@@ -411,6 +425,18 @@ main .container.glass .icon-container img {
 .container-home:hover .container-image,
 .container-home:focus-within .container-image {
     transform: scale(1.05);
+}
+
+.container-image-overlay {
+    position: absolute;
+    inset: 0 auto 0 50%;
+    z-index: 1;
+    width: auto;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    transform: translateX(-50%);
+    pointer-events: none;
 }
 
 .container-home:hover {
@@ -486,10 +512,10 @@ main .container.glass .icon-container img {
     position: absolute;
     inset: 0;
     z-index: -1;
-    backdrop-filter: blur(var(--blur-amount));
-    border-top: 1px solid rgba(255, 255, 255, 0.18);
-    mask: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.99) 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%);
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
+    /* backdrop-filter: blur(var(--blur-amount)); */
+    /* border-top: 1px solid rgba(255, 255, 255, 0.18); */
+    /* mask: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.99) 30%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0) 100%); */
+    /* background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%); */
 
 }
 
@@ -718,7 +744,7 @@ main .container.glass .icon-container img {
     justify-content: center;
     outline: 4px solid transparent;
     outline-offset: 12px;
-    box-shadow: var(--shadow-strength);
+    /* box-shadow: var(--shadow-strength); */
     transition: outline-color 0.3s ease, outline-offset 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     text-decoration: none;
     }
@@ -763,7 +789,7 @@ main .container.glass .icon-container img {
     }
 
     .home-stage::before {
-        height: calc(var(--home-hero-height) + 3rem);
+        height: calc(var(--home-hero-height));
     }
 
     .home-hero-content {
@@ -874,7 +900,7 @@ main .container.glass .icon-container img {
 @media only screen and (max-width: 650px) {
     body {
         align-items: flex-start;
-        padding-bottom: 110px;
+    
     }
 
     .home-page {
