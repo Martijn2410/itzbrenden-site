@@ -1,123 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home - itzbrenden.com</title>
-  <link rel="stylesheet" href="css/style.css">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Home - ItzBrenden.com</title>
   <link rel="stylesheet" href="css/index.css">
   <link rel="stylesheet" href="css/navbar.css">
-  <link rel="stylesheet" href="css/themes.css">
-  <link rel="stylesheet" href="css/skeletonloading.css">
-  <link rel="shortcut icon" type="image/x-icon" href="img/LauraReborn6_PFP.png">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css"
-    integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <script type="text/javascript" src="js/app.js" defer></script>
-  <!-- <script type="text/javascript" src="js/darkmode.js" defer></script> -->
+  <link href='https://cdn.boxicons.com/3.0.7/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href='https://cdn.boxicons.com/3.0.7/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+  <link rel="icon" href="./assets/LauraReborn7_PFP.webp" type="image/x-icon">
+  <script type="text/javascript" src="js/nav-active.js" defer></script>
+  <script type="text/javascript" src="js/home-carousel.js" defer></script>
 </head>
-
-<body>
-  <nav id="sidebar">
-    <ul>
-      <li>
-        <span class="logo">ItzBrenden.com</span>
-        <button onclick=toggleSidebar() id="toggle-btn">
-          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed">
-            <path
-              d="m313-480 155 156q11 11 11.5 27.5T468-268q-11 11-28 11t-28-11L228-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T468-692q11 11 11 28t-11 28L313-480Zm264 0 155 156q11 11 11.5 27.5T732-268q-11 11-28 11t-28-11L492-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l184-184q11-11 27.5-11.5T732-692q11 11 11 28t-11 28L577-480Z" />
-          </svg>
-        </button>
-      </li>
-      <li class="active">
-        <a href="index.html">
-          <i class='bx bxs-home-circle bx-sm'></i>
-          <span>Home</span>
-        </a>
-      </li>
-      <li>
-        <a href="profile.html">
-          <i class='bx bx-user bx-sm'></i>
-          <span>About me</span>
-        </a>
-      </li>
-      <li>
-        <a href="portfolio.html">
-          <i class='bx bx-photo-album bx-sm'></i>
-          <span>Art Portfolio</span>
-        </a>
-      </li>
-      <li>
-        <button onclick=toggleSubMenu(this) class="dropdown-btn">
-          <i class='bx bx-archive bx-sm'></i>
-          <span>OC Content</span>
-          <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e8eaed">
-            <path
-              d="M480-361q-8 0-15-2.5t-13-8.5L268-556q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-372q-6 6-13 8.5t-15 2.5Z" />
-          </svg>
-        </button>
-        <ul class="sub-menu">
-          <div>
-            <li><a href="stories.html">Stories</a></li>
-            <li><a href="characters.html">Characters</a></li>
-            <li><a href="extras.html">Extras</a></li>
+<body class="home-page">
+  <div id="background"></div>
+  <video id="background-video" autoplay muted loop playsinline>
+    <source src="assets/backgrounds/background.webm" type="video/webm">
+  </video>
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="assets/LauraReborn7_PFP.webp" alt="Laura Reborn" class="logo-icon">
+      <p class="logo-text">ItzBrenden.com</p>
+    </a>
+    <input type="checkbox" id="check">
+    <label for="check" class="icons">
+      <i class='bx  bx-menu' id="menu-icon"></i>
+      <i class='bx  bx-x' id="close-icon"></i>
+    </label>
+    <nav class="navbar">
+      <a href="index.html" class="" style="--i:1;">Home</a>
+      <a href="about.html" style="--i:2;">About me</a>
+      <a href="blog.html" style="--i:3;">Blog</a>
+      <a href="portfolio.html" style="--i:4;">Art Portfolio</a>
+      <a href="projects.html" style="--i:6;">Projects</a>
+    </nav>
+  </header>
+  <div class="home-stage">
+    <section class="home-hero" aria-label="Featured artwork">
+      <div class="home-carousel" role="region" aria-roledescription="carousel" aria-label="Art portfolio highlights">
+        <div class="home-carousel-slides">
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S4-1]Black-Cat-Hope.webp">
+            <img class="home-carousel-slide is-active" src="img/artPortfolio/[Ch5S4-0]Hope-Vs-Doom.webp"
+              alt="Hope vs Doom artwork" data-mobile-alt="Black Cat Hope artwork" fetchpriority="high">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S4-2]Gwenpool.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S1]The-Night-Rose.webp"
+              alt="The Night Rose artwork" data-mobile-alt="Gwenpool artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch6S2-1]Bunnysuit-Laura.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S3]Evie's-Mission.webp"
+              alt="Evie's Mission artwork" data-mobile-alt="Bunnysuit Laura artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch7S1-0]Snow-Miku.png">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S4-1]Fox-Clan-Drip.webp"
+              alt="Fox Clan Drip artwork" data-mobile-alt="Snow Miku artwork" aria-hidden="true">
+          </picture>
+          <picture>
+            <source media="(max-width: 650px)" srcset="img/artPortfolio/[Ch5S2-0]Cool-Guy-Ares.webp">
+            <img class="home-carousel-slide" src="img/artPortfolio/[Ch6S5]Birthday-2025.webp"
+              alt="Birthday 2025 artwork" data-mobile-alt="Cool Guy Ares artwork" aria-hidden="true">
+          </picture>
+        </div>
+        <div class="home-hero-shade"></div>
+        <div class="home-hero-content">
+          <h1>ITZBRENDEN</h1>
+          <p class="home-hero-description">3D ARTIST & SOFTWARE/GAME DEVELOPER</p>
+          <div class="home-hero-actions">
+            <a href="https://x.com/ItzBrenden_" target="_blank" rel="noopener noreferrer" class="squircle-button glass"
+              aria-label="Twitter">
+              <i class='bxl bx-twitter button-icon-placeholder' aria-hidden="true"></i>
+            </a>
+            <a href="https://bsky.app/profile/itzbrenden.art" target="_blank" rel="noopener noreferrer"
+              class="squircle-button glass" aria-label="Bluesky">
+              <i class='bxl bx-bluesky button-icon-placeholder' aria-hidden="true"></i>
+            </a>
+            <a href="https://www.youtube.com/@ItzBrenden" target="_blank" rel="noopener noreferrer"
+              class="squircle-button glass" aria-label="YouTube">
+              <i class='bxl bx-youtube button-icon-placeholder' aria-hidden="true"></i>
+            </a>
           </div>
-        </ul>
-      </li>
-      <li>
-        <a href="settings.html">
-          <i class='bx bx-cog bx-sm'></i>
-          <span>Settings</span>
-        </a>
-      </li>
-    </ul>
-  </nav>
-  <!-- <div id="background"></div> -->
-  <main>
-    <div class="container-upper">
-      <div class="icon-container">
-        <img src="img/LauraReborn7_PFP.webp" alt="icon">
+        </div>
+        <div class="home-carousel-controls mobile-hide" aria-label="Carousel controls">
+          <button class="home-carousel-arrow squircle-button glass" type="button" data-carousel-direction="-1"
+            aria-label="Previous artwork"><i class='bx bx-chevron-left' aria-hidden="true"></i></button>
+          <div class="home-carousel-dots">
+            <button class="home-carousel-dot is-active" type="button" data-carousel-slide="0"
+              aria-label="Show artwork 1" aria-pressed="true"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="1" aria-label="Show artwork 2"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="2" aria-label="Show artwork 3"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="3" aria-label="Show artwork 4"
+              aria-pressed="false"></button>
+            <button class="home-carousel-dot" type="button" data-carousel-slide="4" aria-label="Show artwork 5"
+              aria-pressed="false"></button>
+          </div>
+          <button class="home-carousel-arrow squircle-button glass" type="button" data-carousel-direction="1"
+            aria-label="Next artwork"><i class='bx bx-chevron-right' aria-hidden="true"></i></button>
+        </div>
       </div>
-      <div class="text-content">
-        <h2>ItzBrenden.com</h2>
-      </div>
-    </div>
-    <div class="container-sub">
-      <div class="text-content">
-        <h3>Latest Project:</h3>
-        <p>The newest adventure in the Fortnite: Omni-Chronicles storyline, Fortnite: Zero War!</p>
-      </div>
-      <div class="icon-container">
-        <a href="stories/stories-ZW.html"><img src="img/ocContent/storyBanners/StoryBanners_ZeroWar.webp"
-            alt="Server icon" /></a>
-      </div>
-    </div>
-    <div class="container-sub">
-      <div class="text-content">
-        <h3>Featured Artwork: </h3>
-        <p>Check out my latest art piece!</p>
-      </div>
-      <div class="icon-container">
-        <a href="portfolio.html"><img src="img/artPortfolio/OG5Remake16x9.webp" alt="Server icon" /></a>
-      </div>
-    </div>
-    <div class="center-container-wrapper">
-      <a class="social-button" target="_blank" href="https://twitter.com/ItzBrenden_" aria-label="Twitter">
-        <i class="fa-brands fa-twitter fa-2x fa-fw"></i>
+    </section>
+    <main class="container-row">
+      <a href="about.html" class="container-home glass">
+        <img src="assets/about-me.png" alt="About me" class="container-image">
+        <div class="container-caption"><span>About me</span></div>
       </a>
-      <a class="social-button" target="_blank" href="https://www.instagram.com/itz.brenden/" aria-label="Instagram">
-        <i class="fa-brands fa-instagram fa-2x fa-fw"></i>
-      </a>
-      <a class="social-button" target="_blank" href="https://www.youtube.com/@ItzBrenden" aria-label="YouTube">
-        <i class="fa-brands fa-youtube fa-2x fa-fw"></i>
-      </a>
-      <a class="social-button" target="_blank" href="https://bsky.app/profile/itzbrenden.art" aria-label="Bluesky">
-        <i class="fa-brands fa-bluesky fa-2x fa-fw"></i>
-      </a>
-    </div>
-  </main>
-</body>
 
+      <a href="portfolio.html" class="container-home glass">
+        <img src="assets/OG5Remake16x9.webp" alt="Art Portfolio" class="container-image">
+        <div class="container-caption"><span>Art Portfolio</span></div>
+      </a>
+      <a href="blog.html" class="container-home glass">
+        <img src="assets/StoryBanners_AccidentZero.webp" alt="Blog" class="container-image">
+        <div class="container-caption"><span>Blog</span></div>
+      </a>
+    </main>
+    
+    <main class="container-row">
+      <a href="" class="container-home glass">
+        <img src="img/StoryBanners_Desire.webp" alt="" class="container-image">
+        <div class="container-caption"><span>Game Projects</span></div>
+      </a>
+      <a href="https://oc-projects.itzbrenden.com/" target="_blank" rel="noopener noreferrer"
+        class="container-home glass">
+        <img src="img/StoryBanners_Legends.webp" alt="" class="container-image">
+        <div class="container-caption"><span>OC Projects</span></div>
+      </a>
+    </main>
+  </div>
+  <footer>
+  <p>&copy; 2026 ItzBrenden. All rights reserved.</p>
+  <!-- <p><a href="mailto:hege@example.com">hege@example.com</a></p> -->
+</footer>
+  <script>
+    document.addEventListener("contextmenu", function (e) {
+      if (e.target.tagName === "IMG") {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
 </html>

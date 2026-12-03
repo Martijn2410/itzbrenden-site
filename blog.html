@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Blog - ItzBrenden.com</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/blog.css">
+  <link href='https://cdn.boxicons.com/3.0.7/fonts/basic/boxicons.min.css' rel='stylesheet'>
+  <link href='https://cdn.boxicons.com/3.0.7/fonts/brands/boxicons-brands.min.css' rel='stylesheet'>
+  <link rel="icon" href="./assets/LauraReborn7_PFP.webp" type="image/x-icon">
+  <script type="text/javascript" src="js/nav-active.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+
+<body class="about-page">
+  <div id="background"></div>
+  <video id="background-video" autoplay muted loop playsinline>
+    <source src="assets/backgrounds/background-mc.webm" type="video/webm">
+  </video>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="assets/LauraReborn7_PFP.webp" alt="Laura Reborn" class="logo-icon">
+      <p class="logo-text">Blog</p>
+    </a>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="icons">
+      <i class='bx bx-menu' id="menu-icon"></i>
+      <i class='bx bx-x' id="close-icon"></i>
+    </label>
+
+    <nav class="navbar">
+      <a href="index.html" style="--i:1;">Home</a>
+      <a href="about.html" style="--i:2;">About me</a>
+      <a href="blog.html" style="--i:3;">Blog</a>
+      <a href="portfolio.html" style="--i:4;">Art Portfolio</a>
+      <a href="projects.html" style="--i:6;">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container glass">
+      <article id="content" class="text-content blog-content">Loading content...</article>
+    </div>
+  </main>
+
+  <script>
+    const contentEl = document.getElementById('content');
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get('post');
+
+    if (slug) {
+      // 1. SINGLE POST VIEW: Render Markdown file
+      fetch(`posts/${slug}.md`)
+        .then(res => {
+          if (!res.ok) throw new Error('File not found');
+          return res.text();
+        })
+        .then(markdown => {
+          contentEl.innerHTML = `
+            <a href="blog.html" class="blog-back-link">← Back to all posts</a>
+            <div class="markdown-content">${marked.parse(markdown)}</div>
+          `;
+        })
+        .catch(() => {
+          contentEl.innerHTML = `
+            <h2>Post Not Found</h2>
+            <p>We couldn't locate that article.</p>
+            <a href="blog.html" class="blog-back-link">← Back to Blog</a>
+          `;
+        });
+    } else {
+      // 2. BLOG INDEX VIEW: Render list of posts from posts.json
+      fetch('posts/posts.json')
+        .then(res => {
+          if (!res.ok) throw new Error('Could not load posts directory');
+          return res.json();
+        })
+        .then(posts => {
+          if (!posts || posts.length === 0) {
+            contentEl.innerHTML = '<h2>Blog</h2><p>No posts published yet!</p>';
+            return;
+          }
+
+          posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+          let html = '<h1>Latest Blog Posts</h1><div class="post-list">';
+          posts.forEach(post => {
+            html += `
+              <div class="post-preview">
+                <h2>
+                  <a href="blog.html?post=${post.slug}">${post.title}</a>
+                </h2>
+                <small class="post-date">${post.date}</small>
+                <p>${post.summary}</p>
+              </div>
+            `;
+          });
+          html += '</div>';
+          contentEl.innerHTML = html;
+        })
+        .catch(err => {
+          contentEl.innerHTML = '<h2>Blog</h2><p>Failed to load articles. Make sure <code>posts/posts.json</code> exists.</p>';
+        });
+    }
+  </script>
+
+  <script>
+    const video = document.getElementById("background-video");
+    video.addEventListener("canplay", () => {
+      video.classList.add("loaded");
+    });
+  </script>
+</body>
+
+</html>
