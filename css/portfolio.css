@@ -236,6 +236,10 @@ main {
     box-shadow: var(--shadow-strength);
   }
 
+  .portfolio-feature-image[hidden] {
+    display: none;
+  }
+
   .portfolio-feature-details {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

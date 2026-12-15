@@ -38,7 +38,8 @@
   pointer-events: auto;
 }
 
-.lightbox-img {
+.lightbox-img,
+.lightbox-video {
   max-width: 90%;
   max-height: calc(90% - 3rem);
   border-radius: 12px;
@@ -48,7 +49,13 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.lightbox.is-open .lightbox-img {
+.lightbox-img[hidden],
+.lightbox-video[hidden] {
+  display: none;
+}
+
+.lightbox.is-open .lightbox-img,
+.lightbox.is-open .lightbox-video {
   opacity: 1;
   transform: scale(1);
 }
@@ -85,6 +92,7 @@
 @media (prefers-reduced-motion: reduce) {
   .lightbox,
   .lightbox-img,
+  .lightbox-video,
   .lightbox-title {
     transition: none;
   }

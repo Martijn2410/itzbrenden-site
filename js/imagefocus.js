@@ -1,17 +1,45 @@
 function initLightbox() {
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxVideo = document.getElementById("lightbox-video");
   const lightboxTitle = document.getElementById("lightbox-title");
   const closeBtn = document.querySelector(".imageClose");
 
-  const openLightbox = (src, title) => {
-    lightboxImg.src = src;
+  const stopLightboxVideo = () => {
+    if (!lightboxVideo) return;
+
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute("src");
+    lightboxVideo.load();
+    lightboxVideo.hidden = true;
+  };
+
+  const openLightbox = (src, title, isVideo = false) => {
+    if (isVideo) {
+      if (!lightboxVideo) {
+        console.error("Portfolio video lightbox is missing.");
+        return;
+      }
+
+      lightboxImg.hidden = true;
+      lightboxVideo.hidden = false;
+      lightboxVideo.src = src;
+      lightboxVideo.setAttribute("aria-label", title);
+      lightboxVideo.load();
+    } else {
+      stopLightboxVideo();
+      lightboxImg.hidden = false;
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+    }
+
     lightboxTitle.textContent = title;
     lightbox.classList.add("is-open");
   };
 
   const closeLightbox = () => {
     lightbox.classList.remove("is-open");
+    stopLightboxVideo();
   };
 
   document.querySelectorAll(".thumbnail").forEach((thumb) => {
@@ -21,15 +49,20 @@ function initLightbox() {
       const title = thumb
         .closest(".image-containerNoEffect")
         .querySelector(".image-title").textContent;
-      openLightbox(thumb.src, title);
+      openLightbox(thumb.currentSrc || thumb.src, title, thumb.tagName === "VIDEO");
     });
   });
 
   document.getElementById("portfolio-fullscreen")?.addEventListener("click", () => {
     const featureImage = document.getElementById("portfolio-feature-image");
+    const featureVideo = document.getElementById("portfolio-feature-video");
     const featureTitle = document.getElementById("portfolio-feature-title");
 
-    if (featureImage?.src && featureTitle?.textContent) {
+    if (!featureTitle?.textContent) return;
+
+    if (featureVideo && !featureVideo.hidden && (featureVideo.currentSrc || featureVideo.src)) {
+      openLightbox(featureVideo.currentSrc || featureVideo.src, featureTitle.textContent, true);
+    } else if (featureImage && !featureImage.hidden && featureImage.src) {
       openLightbox(featureImage.src, featureTitle.textContent);
     }
   });
@@ -37,7 +70,12 @@ function initLightbox() {
   closeBtn?.addEventListener("click", closeLightbox);
 
   lightbox?.addEventListener("click", (e) => {
-    if (e.target !== lightboxImg && e.target !== closeBtn && e.target !== lightboxTitle) {
+    if (
+      e.target !== lightboxImg &&
+      e.target !== lightboxVideo &&
+      e.target !== closeBtn &&
+      e.target !== lightboxTitle
+    ) {
       closeLightbox();
     }
   });

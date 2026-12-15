@@ -121,6 +121,10 @@ function cleanTitle(filename) {
     .trim();                  // 4. Cleans up edge spaces
 }
 
+function isVideoFile(filename) {
+  return filename.toLowerCase().endsWith(".mp4");
+}
+
 function renderGallery(images, container) {
   const fragment = document.createDocumentFragment();
 
@@ -151,30 +155,41 @@ function renderGallery(images, container) {
     dlLink.innerHTML = '<span class="material-symbols-outlined">download</span>';
     card.appendChild(dlLink);
 
-    // Thumbnail with skeleton loader[cite: 13, 16]
-    const img = document.createElement("img");
-    img.className = "thumbnail skeleton";
-    img.src = imgObj.path; // Relative path works directly on GitHub Pages
-    img.alt = formattedTitle;
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.tabIndex = 0;
-    img.setAttribute("role", "button");
-    img.setAttribute("aria-label", `View ${formattedTitle}`);
-    img.setAttribute("aria-pressed", "false");
-    img.addEventListener("click", () => {
+    const thumbnail = isVideoFile(rawName)
+      ? document.createElement("video")
+      : document.createElement("img");
+    thumbnail.className = "thumbnail skeleton";
+    thumbnail.tabIndex = 0;
+    thumbnail.setAttribute("role", "button");
+    thumbnail.setAttribute("aria-label", `View ${formattedTitle}`);
+    thumbnail.setAttribute("aria-pressed", "false");
+    thumbnail.addEventListener("click", () => {
       selectPortfolioImage(imgObj, formattedTitle, card, container);
     });
-    img.addEventListener("keydown", (event) => {
+    thumbnail.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        img.click();
+        thumbnail.click();
       }
     });
 
-    // Remove skeleton styling once the image bytes are ready[cite: 13, 16]
-    img.addEventListener("load", () => img.classList.remove("skeleton"));
-    card.appendChild(img);
+    if (thumbnail instanceof HTMLVideoElement) {
+      thumbnail.src = imgObj.path;
+      thumbnail.muted = true;
+      thumbnail.autoplay = true;
+      thumbnail.loop = true;
+      thumbnail.playsInline = true;
+      thumbnail.preload = "metadata";
+      thumbnail.addEventListener("loadeddata", () => thumbnail.classList.remove("skeleton"));
+    } else {
+      thumbnail.src = imgObj.path;
+      thumbnail.alt = formattedTitle;
+      thumbnail.loading = "lazy";
+      thumbnail.decoding = "async";
+      thumbnail.addEventListener("load", () => thumbnail.classList.remove("skeleton"));
+    }
+
+    card.appendChild(thumbnail);
 
     // Title label[cite: 12, 16]
     const titleDiv = document.createElement("div");
@@ -195,14 +210,37 @@ function renderGallery(images, container) {
 
 function selectPortfolioImage(imgObj, title, selectedCard, container) {
   const featureImage = document.getElementById("portfolio-feature-image");
+  const featureVideo = document.getElementById("portfolio-feature-video");
   const featureTitle = document.getElementById("portfolio-feature-title");
   const featureLike = document.querySelector(".portfolio-feature-like");
   const featureDownload = document.querySelector(".portfolio-feature-download");
 
   if (!featureImage || !featureTitle) return;
 
-  featureImage.src = imgObj.path;
-  featureImage.alt = title;
+  if (isVideoFile(imgObj.name)) {
+    if (!featureVideo) {
+      console.error("Portfolio video viewer is missing.");
+      return;
+    }
+
+    featureImage.hidden = true;
+    featureVideo.hidden = false;
+    featureVideo.src = imgObj.path;
+    featureVideo.setAttribute("aria-label", title);
+    featureVideo.load();
+  } else {
+    if (featureVideo) {
+      featureVideo.pause();
+      featureVideo.removeAttribute("src");
+      featureVideo.load();
+      featureVideo.hidden = true;
+    }
+
+    featureImage.hidden = false;
+    featureImage.src = imgObj.path;
+    featureImage.alt = title;
+  }
+
   featureTitle.textContent = title;
   selectedImageName = imgObj.name;
   updatePortfolioDescription();
