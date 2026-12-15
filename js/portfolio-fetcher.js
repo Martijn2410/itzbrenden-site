@@ -100,7 +100,7 @@ function updatePortfolioDescription() {
 
 function processAndRenderFiles(files, container) {
   // Filter for standard image formats
-  const validExtensions = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
+  const validExtensions = [".png", ".jpg", ".jpeg", ".webp", ".gif", ".mp4"];
   
   const images = files
     .filter((file) => validExtensions.some((ext) => file.name.toLowerCase().endsWith(ext)))
