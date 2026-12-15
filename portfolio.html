@@ -14,8 +14,10 @@
   <link rel="stylesheet" href="css/portfolio.css">
   <link rel="icon" href="./assets/LauraReborn7_PFP.webp" type="image/x-icon">
   <link href='https://cdn.boxicons.com/3.0.7/fonts/basic/boxicons.min.css' rel='stylesheet'>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=thumb_up" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=download" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=thumb_up" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=download" />
   <script type="text/javascript" src="js/nav-active.js" defer></script>
   <script type="text/javascript" src="js/portfolio-fetcher.js" defer></script>
   <script type="text/javascript" src="js/imagefocus.js" defer></script>
@@ -26,7 +28,7 @@
 
   <div id="background"></div>
   <video id="background-video" autoplay muted loop playsinline>
-    <source src="assets/backgrounds/background.webm" type="video/webm">
+    <source src="assets/backgrounds/background-mc.webm" type="video/webm">
   </video>
 
   <header class="header">
@@ -42,15 +44,13 @@
     </label>
 
     <nav class="navbar">
-      <a href="index.html" class = "" style="--i:1;">Home</a>
+      <a href="index.html" class="" style="--i:1;">Home</a>
       <a href="about.html" style="--i:2;">About me</a>
       <a href="blog.html" style="--i:3;">Blog</a>
       <a href="portfolio.html" style="--i:4;">Art Portfolio</a>
       <a href="projects.html" style="--i:6;">Projects</a>
     </nav>
   </header>
-
-  <!-- <div id="background"></div> -->
   <main>
     <div class="lightbox" id="lightbox">
       <span class="imageClose">&times;</span>
@@ -62,20 +62,23 @@
       <section class="portfolio-showcase" aria-label="Selected artwork">
         <div class="portfolio-feature">
           <img class="portfolio-feature-image" id="portfolio-feature-image" src="" alt="">
-          <video class="portfolio-feature-image" id="portfolio-feature-video" controls playsinline preload="metadata" hidden></video>
+          <video class="portfolio-feature-image" id="portfolio-feature-video" controls playsinline preload="metadata"
+            hidden></video>
           <div class="portfolio-feature-details">
             <div class="portfolio-feature-copy">
               <h1 class="portfolio-feature-title" id="portfolio-feature-title"></h1>
               <p class="portfolio-feature-description" id="portfolio-feature-description"></p>
             </div>
             <div class="portfolio-feature-actions">
-              <button class="like-button portfolio-feature-like squircle-button glass" type="button" aria-label="Like selected artwork">
+              <button class="like-button portfolio-feature-like squircle-button glass" type="button"
+                aria-label="Like selected artwork">
                 <span class="material-symbols-outlined">thumb_up</span>
               </button>
               <a class=" portfolio-feature-download squircle-button glass" aria-label="Download selected artwork">
                 <span class="material-symbols-outlined">download</span>
               </a>
-              <button class="portfolio-fullscreen squircle-button-auto glass" id="portfolio-fullscreen" type="button">Fullscreen</button>
+              <button class="portfolio-fullscreen squircle-button-auto glass" id="portfolio-fullscreen"
+                type="button">Fullscreen</button>
             </div>
           </div>
         </div>
@@ -103,7 +106,7 @@
       }
     });
   </script>
-  
+
 </body>
 
 </html>

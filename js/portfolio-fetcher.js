@@ -22,6 +22,19 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("portfolio-grid");
   if (!container) return;
 
+  const featureImage = document.getElementById("portfolio-feature-image");
+  featureImage?.addEventListener("load", () => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    featureImage.animate([
+      { opacity: 0.55, scale: "0.94", easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      { opacity: 1, scale: "1.02", offset: 0.75, easing: "ease-out" },
+      { opacity: 1, scale: "1" }
+    ], {
+      duration: 800
+    });
+  });
+
   loadPortfolioDescriptions();
 
   const cachedData = localStorage.getItem(CACHE_KEY);
