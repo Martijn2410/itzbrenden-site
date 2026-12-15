@@ -6,7 +6,7 @@
 :root {
     --blur-amount: 25px;
     --border-radius: 35px;
-    --shadow-strength: 0 20px 15px rgba(0, 0, 0, 0.25), 0 6px 15px rgba(0, 0, 0, 0.15);
+    --shadow-strength: 0 5px 5px rgba(0, 0, 0, 0.25), 0 5px 5px rgba(0, 0, 0, 0.15);
     --primary-clr: #ffffff;
 }
 
@@ -29,17 +29,17 @@ body {
 }
 
 footer {
-  text-align: center;
-  padding: 3px;
-  background-color: #00061b;
-  color: white;
-  padding: 1rem;
+    text-align: center;
+    padding: 3px;
+    background-color: #00061b;
+    color: white;
+    padding: 1rem;
 }
 
 footer p {
-  margin: 0;
-  font-size: 0.9rem;
-  color: #ffffff57;
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ffffff57;
 }
 
 .home-page {
@@ -734,7 +734,7 @@ main .container.glass .icon-container img {
     text-decoration: none;
 }
 
-  .squircle-button {
+.squircle-button {
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -744,23 +744,44 @@ main .container.glass .icon-container img {
     justify-content: center;
     outline: 4px solid transparent;
     outline-offset: 12px;
-    /* box-shadow: var(--shadow-strength); */
+    box-shadow: var(--shadow-strength);
     transition: outline-color 0.3s ease, outline-offset 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     text-decoration: none;
-    }
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.squircle-button-auto {
+    width: auto;
+    height: 50px;
+    border-radius: 50%;
+    corner-shape: squircle;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: 4px solid transparent;
+    outline-offset: 12px;
+    box-shadow: var(--shadow-strength);
+    transition: outline-color 0.3s ease, outline-offset 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+}
 
 .button-icon-placeholder {
     font-size: 1.6rem;
     color: rgba(255, 255, 255, 0.85);
 }
 
-.circular-button:hover, .squircle-button:hover {
+.circular-button:hover,
+.squircle-button:hover,
+.squircle-button-auto:hover {
     outline-color: rgb(255, 255, 255);
     outline-offset: 2px;
     /* box-shadow: 0 20px 15px rgba(0,0,0,0.45), 0 6px 15px rgba(0,0,0,0.28), 0 0 18px rgba(255, 255, 255, 0.35), 0 0 42px rgba(255, 255, 255, 0.18); */
 }
 
-.circular-button:active, .squircle-button:active {
+.circular-button:active,
+.squircle-button:active,
+.squircle-button-auto:active {
     transform: scale(0.95);
     outline-offset: 1px;
 }
@@ -900,7 +921,7 @@ main .container.glass .icon-container img {
 @media only screen and (max-width: 650px) {
     body {
         align-items: flex-start;
-    
+
     }
 
     .home-page {
@@ -921,15 +942,16 @@ main .container.glass .icon-container img {
             linear-gradient(0deg, rgba(10, 8, 24, 0.88) 0%, rgba(10, 8, 24, 0.45) 55%, rgba(10, 8, 24, 0.12) 100%);
     }
 
-    .home-hero-content h1,.home-hero-description {
-            justify-content: center;
-            text-align: center;
+    .home-hero-content h1,
+    .home-hero-description {
+        justify-content: center;
+        text-align: center;
     }
 
     .home-hero-actions {
         gap: 0.55rem;
         margin-top: 1.25rem;
-            justify-content: center;
+        justify-content: center;
     }
 
     .home-hero-button {

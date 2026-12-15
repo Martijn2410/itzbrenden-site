@@ -4,18 +4,34 @@ function initLightbox() {
   const lightboxTitle = document.getElementById("lightbox-title");
   const closeBtn = document.querySelector(".imageClose");
 
+  const openLightbox = (src, title) => {
+    lightboxImg.src = src;
+    lightboxTitle.textContent = title;
+    lightbox.classList.add("is-open");
+  };
+
   const closeLightbox = () => {
     lightbox.classList.remove("is-open");
   };
 
   document.querySelectorAll(".thumbnail").forEach((thumb) => {
     thumb.addEventListener("click", () => {
-      lightboxImg.src = thumb.src;
-      lightboxTitle.textContent = thumb
+      if (window.matchMedia("(min-width: 911px)").matches) return;
+
+      const title = thumb
         .closest(".image-containerNoEffect")
         .querySelector(".image-title").textContent;
-      lightbox.classList.add("is-open");
+      openLightbox(thumb.src, title);
     });
+  });
+
+  document.getElementById("portfolio-fullscreen")?.addEventListener("click", () => {
+    const featureImage = document.getElementById("portfolio-feature-image");
+    const featureTitle = document.getElementById("portfolio-feature-title");
+
+    if (featureImage?.src && featureTitle?.textContent) {
+      openLightbox(featureImage.src, featureTitle.textContent);
+    }
   });
 
   closeBtn?.addEventListener("click", closeLightbox);

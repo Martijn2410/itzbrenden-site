@@ -57,13 +57,30 @@
       <img class="lightbox-img" id="lightbox-img" src="" alt="Expanded Art" />
       <div class="lightbox-title" id="lightbox-title" aria-live="polite"></div>
     </div>
-    <div class="list-art" id="portfolio-grid"></div>
+    <div class="portfolio-layout">
+      <section class="portfolio-showcase" aria-label="Selected artwork">
+        <div class="portfolio-feature">
+          <img class="portfolio-feature-image" id="portfolio-feature-image" src="" alt="">
+          <div class="portfolio-feature-details">
+            <div class="portfolio-feature-copy">
+              <h1 class="portfolio-feature-title" id="portfolio-feature-title"></h1>
+              <p class="portfolio-feature-description" id="portfolio-feature-description"></p>
+            </div>
+            <div class="portfolio-feature-actions">
+              <button class="like-button portfolio-feature-like squircle-button glass" type="button" aria-label="Like selected artwork">
+                <span class="material-symbols-outlined">thumb_up</span>
+              </button>
+              <a class=" portfolio-feature-download squircle-button glass" aria-label="Download selected artwork">
+                <span class="material-symbols-outlined">download</span>
+              </a>
+              <button class="portfolio-fullscreen squircle-button-auto glass" id="portfolio-fullscreen" type="button">Fullscreen</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="list-art" id="portfolio-grid"></div>
+    </div>
   </main>
-  <!-- <div class="circular-buttons-container portfolio-home-button-container">
-    <a href="index.html" rel="noopener noreferrer" class="circular-button glass" aria-label="Back to Home">
-      <i class='bx bx-home button-icon-placeholder' aria-hidden="true"></i>
-    </a>
-  </div> -->
   <script>
     const video = document.getElementById("background-video");
 

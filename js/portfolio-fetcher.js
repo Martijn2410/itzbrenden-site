@@ -8,15 +8,21 @@ const BRANCH_NAME = "modern-design-v2";
 
 // Append ?ref=BRANCH_NAME to tell GitHub exactly which branch to look at
 const API_URL = `https://api.github.com/repos/${GITHUB_USERNAME}/${GITHUB_REPO}/contents/${FOLDER_PATH}?ref=${BRANCH_NAME}`;
+const DESCRIPTIONS_URL = "json/descriptions.json";
 
 // Cache settings: 60 minutes in milliseconds
 const CACHE_DURATION = 60 * 60 * 1000; 
 const CACHE_KEY = "portfolioImageData";
 const CACHE_TIME_KEY = "portfolioImageFetchTime";
+let portfolioDescriptions = null;
+let descriptionFetchFailed = false;
+let selectedImageName = "";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("portfolio-grid");
   if (!container) return;
+
+  loadPortfolioDescriptions();
 
   const cachedData = localStorage.getItem(CACHE_KEY);
   const cacheTime = localStorage.getItem(CACHE_TIME_KEY);
@@ -51,6 +57,46 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 });
+
+function loadPortfolioDescriptions() {
+  fetch(DESCRIPTIONS_URL, { cache: "no-cache" })
+    .then((res) => {
+      if (!res.ok) throw new Error(`Description fetch error: ${res.status}`);
+      return res.json();
+    })
+    .then((descriptions) => {
+      if (
+        !descriptions ||
+        typeof descriptions !== "object" ||
+        Array.isArray(descriptions) ||
+        Object.values(descriptions).some((description) => typeof description !== "string")
+      ) {
+        throw new Error("Portfolio descriptions must map image filenames to text.");
+      }
+
+      portfolioDescriptions = descriptions;
+      updatePortfolioDescription();
+    })
+    .catch((err) => {
+      console.error("Could not fetch portfolio descriptions:", err);
+      descriptionFetchFailed = true;
+      updatePortfolioDescription();
+    });
+}
+
+function updatePortfolioDescription() {
+  const description = document.getElementById("portfolio-feature-description");
+  if (!description) return;
+
+  if (descriptionFetchFailed) {
+    description.textContent = "Image descriptions could not be loaded.";
+    return;
+  }
+
+  if (portfolioDescriptions) {
+    description.textContent = portfolioDescriptions[selectedImageName] || "";
+  }
+}
 
 function processAndRenderFiles(files, container) {
   // Filter for standard image formats
@@ -112,6 +158,19 @@ function renderGallery(images, container) {
     img.alt = formattedTitle;
     img.loading = "lazy";
     img.decoding = "async";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `View ${formattedTitle}`);
+    img.setAttribute("aria-pressed", "false");
+    img.addEventListener("click", () => {
+      selectPortfolioImage(imgObj, formattedTitle, card, container);
+    });
+    img.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        img.click();
+      }
+    });
 
     // Remove skeleton styling once the image bytes are ready[cite: 13, 16]
     img.addEventListener("load", () => img.classList.remove("skeleton"));
@@ -127,4 +186,44 @@ function renderGallery(images, container) {
   });
 
   container.appendChild(fragment);
+
+  if (images.length > 0) {
+    const firstCard = container.querySelector(".image-containerNoEffect");
+    selectPortfolioImage(images[0], cleanTitle(images[0].name), firstCard, container);
+  }
+}
+
+function selectPortfolioImage(imgObj, title, selectedCard, container) {
+  const featureImage = document.getElementById("portfolio-feature-image");
+  const featureTitle = document.getElementById("portfolio-feature-title");
+  const featureLike = document.querySelector(".portfolio-feature-like");
+  const featureDownload = document.querySelector(".portfolio-feature-download");
+
+  if (!featureImage || !featureTitle) return;
+
+  featureImage.src = imgObj.path;
+  featureImage.alt = title;
+  featureTitle.textContent = title;
+  selectedImageName = imgObj.name;
+  updatePortfolioDescription();
+
+  if (featureLike) {
+    const postId = "post-" + imgObj.name.replace(/[^a-zA-Z0-9]/g, "");
+    const likedPosts = JSON.parse(localStorage.getItem("likedPosts")) || {};
+    featureLike.dataset.postId = postId;
+    featureLike.setAttribute("aria-label", `Like ${title}`);
+    featureLike.classList.toggle("liked", Boolean(likedPosts[postId]));
+  }
+
+  if (featureDownload) {
+    featureDownload.href = imgObj.download_url || imgObj.path;
+    featureDownload.download = imgObj.name;
+    featureDownload.setAttribute("aria-label", `Download ${title}`);
+  }
+
+  container.querySelectorAll(".thumbnail").forEach((thumbnail) => {
+    const isSelected = thumbnail.closest(".image-containerNoEffect") === selectedCard;
+    thumbnail.setAttribute("aria-pressed", String(isSelected));
+    thumbnail.closest(".image-containerNoEffect").classList.toggle("is-selected", isSelected);
+  });
 }

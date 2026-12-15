@@ -11,6 +11,7 @@ function initLikes() {
     }
 
     button.addEventListener("click", () => {
+      const postId = button.dataset.postId;
       const isLiked = button.classList.toggle("liked");
       likedPosts[postId] = isLiked;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(likedPosts));
