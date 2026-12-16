@@ -26,6 +26,34 @@ main {
   padding: 10rem min(2rem, 4vw) 4rem;
 }
 
+.portfolio-browser-notice {
+  max-width: 42rem;
+  margin: clamp(2rem, 8vh, 5rem) auto;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--border-radius);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  box-shadow: var(--shadow-strength);
+  color: #fff;
+  text-align: center;
+}
+
+.portfolio-browser-notice h1 {
+  margin: 0 0 0.75rem;
+}
+
+.portfolio-browser-notice p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.portfolio-layout[hidden],
+.portfolio-browser-notice[hidden] {
+  display: none;
+}
+
 .portfolio-showcase {
   display: none;
 }
@@ -51,8 +79,6 @@ main {
   box-shadow: var(--shadow-strength);
   box-sizing: border-box;
   margin-bottom: 1rem;
-  opacity: 0;
-  transform: translateY(2rem);
   animation: container-home-fade-up 0.8s ease-out forwards;
   will-change: transform, opacity;
 }

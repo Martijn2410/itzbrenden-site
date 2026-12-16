@@ -22,6 +22,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("portfolio-grid");
   if (!container) return;
 
+  const userAgent = navigator.userAgent;
+  const isGeckoBased = userAgent.includes("Gecko/") && !userAgent.includes("like Gecko");
+
+  if (isGeckoBased) {
+    const layout = document.getElementById("portfolio-layout");
+    const notice = document.getElementById("portfolio-browser-notice");
+
+    if (!layout || !notice) {
+      console.error("Portfolio browser compatibility notice is missing.");
+      return;
+    }
+
+    layout.hidden = true;
+    notice.hidden = false;
+    return;
+  }
+
   const featureImage = document.getElementById("portfolio-feature-image");
   featureImage?.addEventListener("load", () => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -31,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
       { opacity: 1, scale: "1.02", offset: 0.75, easing: "ease-out" },
       { opacity: 1, scale: "1" }
     ], {
-      duration: 800
+      duration: 350
     });
   });
 
@@ -195,11 +212,11 @@ function renderGallery(images, container) {
       thumbnail.preload = "metadata";
       thumbnail.addEventListener("loadeddata", () => thumbnail.classList.remove("skeleton"));
     } else {
-      thumbnail.src = imgObj.path;
       thumbnail.alt = formattedTitle;
       thumbnail.loading = "lazy";
       thumbnail.decoding = "async";
       thumbnail.addEventListener("load", () => thumbnail.classList.remove("skeleton"));
+      thumbnail.src = imgObj.path;
     }
 
     card.appendChild(thumbnail);

@@ -58,7 +58,15 @@
       <video class="lightbox-video" id="lightbox-video" controls playsinline preload="metadata" hidden></video>
       <div class="lightbox-title" id="lightbox-title" aria-live="polite"></div>
     </div>
-    <div class="portfolio-layout">
+    <div class="portfolio-browser-notice" id="portfolio-browser-notice" role="status" hidden>
+      <h1>Browser not supported</h1>
+      <p>Due to a gecko (the engine behind Firefox) issue, the portfolio page is currently not supported in Firefox-based
+        browsers. The selectable art piece menu just straight up does not load properly and this only happens in
+        Firefox-based browsers.</p>
+      <p>Please use Chrome, Edge, any Chromium-based browser, or Safari to properly view and interact with the portfolio page.</p>
+      <p>Support for Firefox will return once the issue is resolved, or if I find a workaround that meets my standards.</p>
+    </div>
+    <div class="portfolio-layout" id="portfolio-layout">
       <section class="portfolio-showcase" aria-label="Selected artwork">
         <div class="portfolio-feature">
           <img class="portfolio-feature-image" id="portfolio-feature-image" src="" alt="">
