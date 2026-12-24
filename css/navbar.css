@@ -143,13 +143,17 @@
     display: none;
 }
 
-@media only screen and (max-width: 1192px) {
+@media only screen and (max-width: 1200px) {
     .logo-text {
         display: none;
     }
+
+    .navbar a{
+        margin: 1rem;
+    }
 }
 
-@media only screen and (max-width: 910px) {
+@media only screen and (max-width: 920px) {
     .header {
         width: 95vw;
         top: 2rem;
